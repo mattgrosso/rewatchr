@@ -7,6 +7,7 @@ import { installState, promptInstall } from '../lib/install.js'
   <button
     v-if="installState.available"
     class="install-pill"
+    data-pin-bottom
     title="Add Rewatchr to your home screen"
     @click="promptInstall"
   >
