@@ -65,6 +65,14 @@
 // never while a text box has the keyboard: Movie Hat's bouncing came from
 // curing every second.
 //
+// A REMEMBERED PAGE TALLER THAN THE SCREEN (2026-12-06, iNat ID, iOS 18.7
+// / Safari 27.2, installed: Carrie's review buttons vanished). The page was
+// once read as 1045 tall on an 874 screen - iOS junk again - and kept as the
+// page's full height, so from then on an 812 page looked 233 short and every
+// bottom-pinned thing was slid 233px off the bottom of the screen. A page is
+// never remembered taller than the screen it is on (`looksWhole`), and one
+// already remembered that way is thrown out (`gapFor`, and `apply` forgets it).
+//
 // A pinned thing inside another pinned thing (a bug button in a pinned tab
 // bar) rides along with its parent and is not slid again.
 //
@@ -122,6 +130,7 @@ export function fixedWindow ({ screenWidth = 0, screenHeight = 0 }) {
  */
 export function gapFor ({ tallest = 0, height, screenHeight = 0, standalone = true }) {
   if (!standalone || !height) return 0
+  if (screenHeight && tallest > screenHeight) tallest = 0 // junk, never the real page
   let full = Math.max(tallest, height)
   if (!tallest && screenHeight && height < screenHeight * SHORT) full = screenHeight - STATUS_BAR
   const gap = full - height
@@ -130,6 +139,7 @@ export function gapFor ({ tallest = 0, height, screenHeight = 0, standalone = tr
 
 /** Should this height be remembered as the page's full height? */
 export function looksWhole ({ height, screenHeight = 0, standalone = true }) {
+  if (screenHeight && height > screenHeight) return false // taller than the screen: junk
   return !(standalone && screenHeight && height < screenHeight * SHORT)
 }
 
@@ -255,6 +265,7 @@ function apply () {
   const { screenHeight, fixed } = screenNow()
   let gap = 0
   if (standalone && fixed && !typing()) {
+    if (screenHeight && tallest[width] > screenHeight) { delete tallest[width]; keep() }
     if (height > (tallest[width] || 0) && looksWhole({ height, screenHeight, standalone })) { tallest[width] = height; keep() }
     gap = gapFor({ tallest: tallest[width] || 0, height, screenHeight, standalone })
   }
