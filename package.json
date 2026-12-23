@@ -24,7 +24,7 @@
     "@vitejs/plugin-vue": "6.0.9",
     "@vue/test-utils": "^2.4.11",
     "jsdom": "^26.1.0",
-    "vite": "7.3.7",
+    "vite": "^7.3.8",
     "vite-plugin-pwa": "^0.20.5",
     "vitest": "4.1.12"
   },
@@ -32,6 +32,7 @@
     "source-map-js": "^1.2.2",
     "@grpc/grpc-js": "^1.14.5",
     "**/editorconfig/minimatch": "^9.0.9",
-    "**/parse5": "8.1.1"
+    "**/parse5": "8.1.1",
+    "vite": "^7.3.8"
   }
 }
